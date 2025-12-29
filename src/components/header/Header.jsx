@@ -37,7 +37,9 @@ const Header = ({
           </button>
 
           {/* profile avatar */}
-          <button className="relative h-9 w-9 cursor-pointer rounded-full border-2 border-purple-500 overflow-hidden shadow-[0_0_15px_rgba(168,85,247,0.8)] hover:shadow-[0_0_20px_rgba(168,85,247,1)] transition-all">
+          <button
+          onClick={() => navigate("/profile")}
+           className="relative h-9 w-9 cursor-pointer rounded-full border-2 border-purple-500 overflow-hidden shadow-[0_0_15px_rgba(168,85,247,0.8)] hover:shadow-[0_0_20px_rgba(168,85,247,1)] transition-all">
             {avatarUrl ? (
               <img
                 src={avatarUrl}

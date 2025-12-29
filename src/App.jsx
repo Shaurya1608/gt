@@ -4,6 +4,7 @@ import MissionsPage from "./pages/MissionPages.jsx";
 import ConnectPage from "./pages/ConnecctPages.jsx";
 import RewardsPage from "./pages/RewardPages.jsx";
 import LeaderBoard from "./pages/LeaderBoard.jsx";
+import ProfilePage from "./pages/ProfilePage.jsx";
 
 const App = () => {
   return (
@@ -13,6 +14,7 @@ const App = () => {
       <Route path="/connect" element={<ConnectPage />} />
       <Route path="/rewards" element={<RewardsPage />} />
       <Route path="/leaderboard" element={<LeaderBoard />} />
+      <Route path="/profile" element={<ProfilePage />} />
     </Routes>
   );
 };
