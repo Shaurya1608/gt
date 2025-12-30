@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+.swiper-pagination-bullet {
+  background: #6b7280;
+  opacity: 1;
+}
+
+.swiper-pagination-bullet-active {
+  background: #a855f7;
+}
+
+/* hero swiper bullets */
+.custom-bullet {
+  width: 28px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.35);
+  margin: 0 3px !important;
+}
+
+.custom-bullet-active {
+  background: #ffffff;
+}
+
+
