@@ -42,7 +42,7 @@ const HeroSwiper = () => {
   const [swiperRef, setSwiperRef] = useState(null);
 
   return (
-    <div className="px-4 sm:px-6 lg:px-8 mt-6 sm:mt-8">
+    <div className="px-1 sm:px-6 lg:px-8 mt-4 sm:mt-2">
       <div className="relative max-w-6xl mx-auto"> {/* constrain hero width on large screens */}
         <Swiper
           onSwiper={setSwiperRef}
@@ -74,11 +74,11 @@ const HeroSwiper = () => {
                     </div>
 
                     {/* Title */}
-                    <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl leading-snug font-extrabold tracking-tight mb-1 sm:mb-2">
-                      <span className="block text-white">
+                    <h2 className=" text-lg sm:text-xl md:text-2xl lg:text-3xl leading-snug font-extrabold tracking-tight mb-1 sm:mb-2">
+                      <span className=" text-white">
                         {slide.titleTop}
                       </span>
-                      <span className="block text-transparent bg-clip-text bg-linear-to-r from-cyan-300 to-purple-300 mt-0.5">
+                      <span className="ml-2.5 text-transparent bg-clip-text bg-linear-to-r from-cyan-300 to-purple-300 mt-0.5">
                         {slide.titleBottom}
                       </span>
                     </h2>
@@ -106,9 +106,9 @@ const HeroSwiper = () => {
                     </div>
 
                     {/* CTA Button */}
-                    <button className="inline-flex items-center gap-1 sm:gap-2 rounded-lg px-3 sm:px-4 py-1.5 sm:py-2 bg-linear-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold text-[9px] sm:text-xs tracking-wide shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 active:scale-95">
+                    <button className="inline-flex items-center gap-1 mt-3 mb-5 sm:gap-2 rounded-lg px-3 sm:px-4 py-1.5 sm:py-2 bg-linear-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold text-[9px] sm:text-xs tracking-wide shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 active:scale-95">
                       {slide.cta}
-                      <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4" />
+                      <ChevronRight className="h-3 w-3 sm:h-6 sm:w-6" />
                     </button>
                   </div>
                 </div>

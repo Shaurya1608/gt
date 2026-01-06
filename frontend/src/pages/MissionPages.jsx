@@ -134,7 +134,7 @@ const MissionsPage = () => {
         </div>
 
         {/* FILTERS */}
-        <div className="mt-4 space-y-3">
+        <div className="mt-4 space-y-3 flex gap-10">
           {/* Difficulty Filter */}
           <div>
             <div className="flex items-center gap-2 mb-2">

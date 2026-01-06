@@ -81,7 +81,8 @@ const Header = ({
       {/* ─────────────────────────────────────
           BALANCE (same for all screens)
       ───────────────────────────────────── */}
-      <div className="mt-3 flex justify-end">
+      <div className=" flex justify-between mt-2">
+      <div className="mt-3 flex">
         <div className="inline-flex items-center rounded-full bg-[#050b2a]
         px-3 py-1 border border-indigo-700 shadow-[0_0_14px_rgba(37,99,235,0.8)]">
           <span className="text-[10px] text-sky-300 mr-2">GTC Balance</span>
@@ -89,6 +90,34 @@ const Header = ({
             {balance} GTC
           </span>
         </div>
+      </div>
+
+      <div className="hidden sm:block mt-3">
+        <div className="bg-black/60 backdrop-blur-sm border border-purple-500/20 rounded-2xl px-3 py-2">
+
+          <div className="flex items-center justify-between mb-1.5">
+            <div className="flex items-center gap-2">
+              <div className="px-2 py-0.5 rounded-full bg-linear-to-br from-purple-600 to-indigo-600
+              text-[10px] font-bold text-white">
+                LV {levelValue}
+              </div>
+
+              <p className="text-[10px] text-gray-300">
+                XP {xpValue}/{xpMaxValue}
+              </p>
+            </div>
+
+            <span className="text-[10px] text-gray-400">Daily</span>
+          </div>
+
+          <div className="w-56 md:w-64 h-1.5 bg-gray-800 border border-gray-700 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-linear-to-r from-cyan-500 via-purple-500 to-pink-500"
+              style={{ width: `${progressPercent}%` }}
+            />
+          </div>
+        </div>
+      </div>
       </div>
 
       {/* ─────────────────────────────────────
@@ -136,32 +165,7 @@ const Header = ({
       {/* ─────────────────────────────────────
           🖥 DESKTOP — NORMAL WIDE XP CARD
       ───────────────────────────────────── */}
-      <div className="hidden sm:block mt-3">
-        <div className="bg-black/60 backdrop-blur-sm border border-purple-500/20 rounded-2xl px-3 py-2">
-
-          <div className="flex items-center justify-between mb-1.5">
-            <div className="flex items-center gap-2">
-              <div className="px-2 py-0.5 rounded-full bg-linear-to-br from-purple-600 to-indigo-600
-              text-[10px] font-bold text-white">
-                LV {levelValue}
-              </div>
-
-              <p className="text-[10px] text-gray-300">
-                XP {xpValue}/{xpMaxValue}
-              </p>
-            </div>
-
-            <span className="text-[10px] text-gray-400">Daily</span>
-          </div>
-
-          <div className="w-56 md:w-64 h-1.5 bg-gray-800 border border-gray-700 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-linear-to-r from-cyan-500 via-purple-500 to-pink-500"
-              style={{ width: `${progressPercent}%` }}
-            />
-          </div>
-        </div>
-      </div>
+      
     </header>
   );
 };
