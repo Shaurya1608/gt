@@ -9,7 +9,7 @@ const AnnouncementBanner = ({ title, message, createdBy }) => {
       className="
         mt-4 mx-4 sm:mx-6 lg:mx-8 rounded-3xl
         px-4 sm:px-6 py-3 sm:py-4 text-center
-        bg-gradient-to-r from-[#a335ff] via-[#ff2fb2] to-[#ffb347]
+        bg-linear-to-r from-[#a335ff] via-[#ff2fb2] to-[#ffb347]
         shadow-[0_0_40px_rgba(255,0,221,0.45)]
         text-white
         border border-white/30

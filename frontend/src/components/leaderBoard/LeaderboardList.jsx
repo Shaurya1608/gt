@@ -39,7 +39,7 @@ const LeaderboardRow = ({ player, rank, isYou }) => {
       ${isYou ? "ring-2 ring-purple-400/50" : ""}
     `}>
       {/* Rank badge + avatar */}
-      <div className="flex items-center gap-2 flex-shrink-0">
+      <div className="flex items-center gap-2 shrink-0">
         <div className={`
           w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-Linear-to-br ${rankBg}
           flex items-center justify-center
@@ -47,7 +47,7 @@ const LeaderboardRow = ({ player, rank, isYou }) => {
         `}>
           {rank}
         </div>
-        <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-full overflow-hidden border-2 border-purple-300 shadow-sm flex-shrink-0">
+        <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-full overflow-hidden border-2 border-purple-300 shadow-sm shrink-0">
           <img
             src={player.avatar || "https://i.pravatar.cc/150"}
             alt={player.name}
@@ -65,7 +65,7 @@ const LeaderboardRow = ({ player, rank, isYou }) => {
       </div>
 
       {/* Missions pill */}
-      <div className="flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
+      <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
         <div className={`
           inline-flex items-center gap-1 rounded-full px-2 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-[10px] shadow-sm whitespace-nowrap
           ${isYou 
@@ -77,7 +77,7 @@ const LeaderboardRow = ({ player, rank, isYou }) => {
           <span className="text-gray-500 hidden sm:inline">{player.missions} Missions</span>
         </div>
         {/* Decorative badge based on rank */}
-        <span className="text-base sm:text-lg flex-shrink-0">
+        <span className="text-base sm:text-lg shrink-0">
           {rank === 1 && "🏅"}
           {rank === 2 && "🎀"}
           {rank === 3 && "💎"}

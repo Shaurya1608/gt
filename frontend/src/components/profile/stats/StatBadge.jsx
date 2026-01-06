@@ -12,7 +12,7 @@ const StatBadge = ({ label, value, color = "purple", big = false }) => {
                       px-2 sm:px-3 py-1 sm:py-1.5 shadow-md">
 
         <div className={`w-2 h-2 rounded-full bg-linear-to-br ${colors[color]}
-                        flex items-center justify-center flex-shrink-0`} />
+                        flex items-center justify-center shrink-0`} />
 
         <div className="min-w-0">
           {/* <p className="text-[10px] text-white/50">{label}</p> */}

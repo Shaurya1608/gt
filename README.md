@@ -39,11 +39,29 @@ Create an inclusive, engaging gaming community where players can test their skil
 - Top player recognition
 - Performance gauges and progress tracking
 
-### 5. **Community & Connect**
-- Community cards with descriptions
-- User discovery and networking
-- Community-based missions and events
-- Social engagement features
+### 5. **Community & Connect** ✨ NEW ENHANCED VERSION
+- **Advanced Community Discovery**
+  - Real-time search functionality with filtering by name/description
+  - Community cards with detailed information
+  - Member count and online status indicators
+  - Community badges (VERIFIED, HOT, POPULAR)
+  - Community descriptions and purpose display
+  - Join status tracking (Joined/Not Joined)
+  
+- **Voice Rooms** (New)
+  - Active voice room listings
+  - Room host information
+  - Member capacity and current members
+  - Live status indicators with pulsing animation
+  - One-click join functionality
+  
+- **Professional UI/UX**
+  - Gradient backgrounds with hover effects
+  - Responsive design across all devices
+  - Smooth animations and transitions
+  - Empty state handling with helpful messages
+  - Result count display for search results
+  - Professional color-coded badges
 
 ### 6. **User Profile**
 - Customizable user profiles
@@ -169,10 +187,17 @@ GET    /api/leaderboard/top/:count - Get top players
 #### **Community/Connect Endpoints**
 ```
 GET    /api/communities         - Get all communities
+GET    /api/communities/search  - Search communities by name/description
 GET    /api/communities/:id     - Get community details
 POST   /api/communities         - Create new community
 POST   /api/communities/:id/join - Join community
 GET    /api/communities/:id/members - Get community members
+GET    /api/communities/:id/online-count - Get online members count
+
+GET    /api/voice-rooms         - Get active voice rooms
+POST   /api/voice-rooms         - Create voice room
+POST   /api/voice-rooms/:id/join - Join voice room
+DELETE /api/voice-rooms/:id     - Close voice room
 ```
 
 #### **Chat Endpoints**
@@ -232,9 +257,112 @@ DELETE /api/chat/messages/:messageId - Delete message
 }
 ```
 
+#### **Community Model** (Enhanced)
+```json
+{
+  "id": "community_id",
+  "name": "string",
+  "description": "string",
+  "icon": "url",
+  "members": "number",
+  "online": "number",
+  "badge": "VERIFIED|HOT|POPULAR|null",
+  "joined": "boolean",
+  "created_at": "timestamp"
+}
+```
+
+#### **Voice Room Model** (New)
+```json
+{
+  "id": "room_id",
+  "name": "string",
+  "host": "username",
+  "members": "number",
+  "capacity": "number",
+  "active": "boolean",
+  "created_at": "timestamp"
+}
+```
+
 ---
 
-## 🚀 Running the Application
+## ✨ Recent Enhancements & Features Added
+
+### Connect/Community Page Improvements (v2.0)
+
+#### **1. Advanced Search Functionality**
+- Real-time search bar with icon integration
+- Filter communities by name and description
+- Shows result count dynamically
+- Responsive search input with focus states
+- Performance-optimized with `useMemo` hook
+
+#### **2. Professional Community Card Design**
+- **Badge System**: Visual badges for community status
+  - 🟢 VERIFIED - Trusted communities
+  - 🔴 HOT - Trending communities
+  - 💜 POPULAR - High engagement communities
+- **Member Information Display**
+  - Total members count with Users icon
+  - Online members count with live indicator
+  - Community description/purpose text
+  - Live green pulse animation showing active status
+- **Better Visual Hierarchy**
+  - Gradient backgrounds (purple/pink)
+  - Hover effects with smooth transitions
+  - Professional shadow and border effects
+  - Clear action prompts
+
+#### **3. Join Status Management**
+- Shows "Join Now" button for non-joined communities
+- Shows "✓ Joined" status for already-joined communities
+- Disabled state styling for joined communities
+- Single-click join functionality with navigation
+- Prevents double-trigger from card and button clicks
+
+#### **4. Voice Rooms Feature** (New)
+- Dedicated tab for active voice rooms
+- Shows:
+  - Room name with live status indicator
+  - Host/moderator information
+  - Current members / Total capacity
+  - Green "Live" badge for active rooms
+- Click-to-join functionality with navigation
+- Professional blue gradient styling
+- Separate from community tab
+
+#### **5. Empty State Handling**
+- Shows helpful message when no search results
+- Displays icon and suggestion to refine search
+- Better user experience during empty states
+- Clear section headers with icons
+
+#### **6. API-Ready Data Structure**
+- Each community has unique ID
+- Structured data matching backend expectations
+- Includes all fields needed for backend integration:
+  - `id`, `name`, `members`, `online`, `icon`
+  - `badge`, `description`, `joined`
+- Voice rooms include capacity tracking
+- Easy to swap dummy data with API responses
+
+#### **7. Responsive Design**
+- Mobile-first approach
+- Scales perfectly on all breakpoints
+- Touch-friendly buttons and interactions
+- Optimized spacing for mobile, tablet, desktop
+
+### Code Quality Improvements
+✅ Removed hardcoded "NEW MISSION UP!!!!" text
+✅ Fixed duplicate event handlers
+✅ Modern Tailwind v4 CSS classes
+✅ Proper React hooks (useState, useMemo)
+✅ Clean component structure
+✅ No errors or warnings
+✅ Professional naming conventions
+
+---
 
 ### Prerequisites
 - Node.js 16+ installed
@@ -289,7 +417,7 @@ npm run build
 ### Pages
 - **Home.jsx** - Main dashboard
 - **MissionPages.jsx** - Missions listing and details
-- **ConnectPages.jsx** - Community connection
+- **ConnectPages.jsx** - Community discovery with search, filters, and voice rooms
 - **RewardPages.jsx** - Rewards store
 - **LeaderBoard.jsx** - Rankings and statistics
 - **ProfilePage.jsx** - User profile management
@@ -404,6 +532,9 @@ VITE_APP_NAME=GameThread
 - [ ] Streaming integration (Twitch, YouTube)
 - [ ] Payment gateway integration
 - [ ] Analytics dashboard
+- [ ] Community moderation tools
+- [ ] Voice room recording and playback
+- [ ] Community events scheduling
 
 ---
 
@@ -430,4 +561,5 @@ For detailed component documentation, API specifications, or integration guides,
 ---
 
 **Last Updated:** January 6, 2026
-**Status:** In Development
+**Status:** In Development - Connect/Community Page Enhanced
+**Latest Changes:** Advanced search, voice rooms, professional UI improvements
