@@ -5,6 +5,7 @@ import ConnectPage from "./pages/ConnecctPages.jsx";
 import RewardsPage from "./pages/RewardPages.jsx";
 import LeaderBoard from "./pages/LeaderBoard.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
+import ChatPageRoom from "./pages/ChatPageRoom.jsx";
 
 const App = () => {
   return (
@@ -15,6 +16,8 @@ const App = () => {
       <Route path="/rewards" element={<RewardsPage />} />
       <Route path="/leaderboard" element={<LeaderBoard />} />
       <Route path="/profile" element={<ProfilePage />} />
+      <Route path="/chat/:roomId" element={<ChatPageRoom   />} />
+
     </Routes>
   );
 };
