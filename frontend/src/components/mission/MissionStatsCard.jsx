@@ -14,9 +14,10 @@ const MissionStatsCard = ({ stats = {} }) => {
         p-4
         sm:p-5
         md:p-6
+        lg:p-7
       "
     >
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 grid-cols-1 sm:grid-cols-3">
         {items.map((item, i) => (
           <div
             key={i}
@@ -26,8 +27,10 @@ const MissionStatsCard = ({ stats = {} }) => {
               border border-purple-300/30
               rounded-full
               px-4 py-2
-              text-sm
+              text-xs
+              sm:text-sm
               md:text-base
+              lg:text-lg
             "
           >
             <span>{item.label}</span>

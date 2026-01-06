@@ -68,9 +68,9 @@ const ProfilePage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] flex justify-center py-6">
+    <div className="min-h-screen bg-[#0a0a0a] flex justify-center py-6 px-4 sm:px-6 lg:px-8">
 
-      <div className="w-full max-w-105 bg-black rounded-3xl shadow-2xl pb-10">
+      <div className="w-full max-w-sm sm:max-w-md md:max-w-2xl lg:max-w-4xl xl:max-w-6xl 2xl:max-w-7xl bg-black rounded-3xl shadow-2xl pb-10">
 
         <ProfileNavbar
           balance={3440}

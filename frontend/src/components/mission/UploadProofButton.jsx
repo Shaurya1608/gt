@@ -27,11 +27,11 @@ const UploadProofButton = ({ onUpload }) => {
       <button
         onClick={handleClick}
         className="
-          w-full h-10 rounded-lg
+          w-full h-9 sm:h-10 md:h-11 rounded-lg
           border border-purple-300/40
-          text-xs text-purple-200
-          hover:bg-purple-500/10
-          transition
+          text-xs sm:text-sm text-purple-200
+          hover:bg-purple-500/10 hover:border-purple-300/60
+          transition font-medium
         "
       >
         Click to Upload Proof (0/1)

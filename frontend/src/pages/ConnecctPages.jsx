@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import ConnectHeader from "../components/connect/ConnectHeader";
 import ConnectTabs from "../components/connect/ConnectTabs";
 import CommunityCard from "../components/connect/CommunityCard";
@@ -11,20 +13,40 @@ const mockGroups = [
   { name: "Last men standing", members: 15, icon: "https://i.pinimg.com/736x/24/75/93/247593454f25aea68e5d4157016d1f4c.jpg", iconLabel: "" },
 ];
 
+const slugify = (text) =>
+  text.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
+
 const ConnectPage = () => {
+  const navigate = useNavigate();
   const [tab, setTab] = useState("community");
+
+  const handleOpenGroup = (group) => {
+    navigate(`/chat/${slugify(group.name)}`, {
+      state: group, // 👉 sent to ChatRoom
+    });
+  };
 
   return (
     <div className="min-h-screen bg-black text-white flex justify-center">
-      <div className="w-full max-w-105 mx-auto pb-20">
-
+      <div className="
+        w-full 
+        max-w-sm sm:max-w-md md:max-w-2xl lg:max-w-4xl 
+        xl:max-w-6xl 2xl:max-w-7xl 
+        mx-auto pb-20
+      ">
         <ConnectHeader />
-
         <ConnectTabs active={tab} onChange={setTab} />
 
-        <div className="mt-4 space-y-3 px-3">
+        <div className="mt-4 space-y-3 px-4 sm:px-6 lg:px-8">
+
           {tab === "community" &&
-            mockGroups.map((g, i) => <CommunityCard key={i} group={g} />)}
+            mockGroups.map((g, i) => (
+              <CommunityCard
+                key={i}
+                group={g}
+                onJoin={handleOpenGroup}   // 👈 enables navigation
+              />
+            ))}
 
           {tab === "voice" && (
             <p className="text-sm text-gray-400 px-1 mt-3">
@@ -32,7 +54,6 @@ const ConnectPage = () => {
             </p>
           )}
         </div>
-
       </div>
     </div>
   );

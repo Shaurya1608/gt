@@ -75,13 +75,13 @@ const LeaderboardPage = () => {
   return (
     <div className="min-h-screen bg-black text-white overflow-x-hidden">
       {/* Mobile container */}
-      <div className="mx-auto w-full max-w-105 pb-28">
+      <div className="mx-auto w-full max-w-sm sm:max-w-md md:max-w-2xl lg:max-w-4xl xl:max-w-6xl 2xl:max-w-7xl pb-28">
         <LeaderboardHeader balance={3440} />
 
         {/* Tabs + title */}
-        <section className="mt-2 px-4">
+        <section className="mt-2 px-4 sm:px-6 lg:px-8">
           <LeaderboardTabs mode={mode} onChange={setMode} />
-          <h1 className="mt-4 text-center text-xl font-extrabold tracking-wide">
+          <h1 className="mt-4 text-center text-lg sm:text-xl md:text-2xl lg:text-3xl font-extrabold tracking-wide">
             Top 10 Players
           </h1>
         </section>

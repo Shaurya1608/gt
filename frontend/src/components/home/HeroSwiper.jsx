@@ -24,7 +24,7 @@
     const [swiperRef, setSwiperRef] = useState(null);
 
     return (
-        <div className="px-4 mt-6">
+        <div className="px-4 sm:px-6 lg:px-8 mt-6">
         <div className="relative">
             <Swiper
             onSwiper={setSwiperRef}
@@ -39,17 +39,17 @@
             {slides.map((slide) => (
                 <SwiperSlide key={slide.id}>
                 <div className="rounded-[30px] p-0.5 bg-linear-to-r from-purple-500 via-purple-400 to-indigo-500 shadow-[0_0_45px_rgba(168,85,247,0.8)]">
-                    <div className="rounded-[28px] bg-black/80 px-6 py-7 flex flex-col justify-between min-h-52.5">
-                    <h2 className="text-[26px] leading-tight font-extrabold tracking-tight">
+                    <div className="rounded-[28px] bg-black/80 px-6 sm:px-8 py-8 sm:py-10 lg:py-12 flex flex-col justify-between min-h-48 sm:min-h-56 md:min-h-64">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl leading-tight font-extrabold tracking-tight">
                         <span className="block text-purple-200">
                         {slide.titleTop}
                         </span>
-                        <span className="block text-cyan-300 mt-1">
+                        <span className="block text-cyan-300 mt-1 sm:mt-2">
                         {slide.titleBottom}
                         </span>
                     </h2>
 
-                    <button className="mt-6 inline-flex items-center justify-center rounded-md border border-purple-300 px-5 py-2 text-xs font-semibold text-purple-100 tracking-wide">
+                    <button className="mt-6 sm:mt-8 inline-flex items-center justify-center rounded-md border border-purple-300 px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold text-purple-100 tracking-wide hover:bg-purple-500/20 transition">
                         {slide.cta}
                     </button>
                     </div>

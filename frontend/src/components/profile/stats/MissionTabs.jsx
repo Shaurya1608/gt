@@ -16,13 +16,13 @@ const MissionTabs = ({
   ];
 
   return (
-    <div className="flex items-center justify-center gap-4 mt-5">
+    <div className="flex items-center justify-center gap-2 sm:gap-3 md:gap-4 mt-5 px-4">
       {tabs.map(tab => (
-        <div key={tab.key} className="relative">
+        <div key={tab.key} className="relative flex-shrink-0">
 
           {/* Count Bubble */}
           <span className={`
-            absolute -top-2 -right-2 text-[10px]
+            absolute -top-2 -right-2 text-[9px] sm:text-[10px]
             px-2 py-0.5 rounded-full
             ${activeTab === tab.key
               ? "bg-purple-500 text-white"

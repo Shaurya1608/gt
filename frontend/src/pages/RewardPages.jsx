@@ -58,7 +58,7 @@ useEffect(() => {
 
   return (
     <div className="min-h-screen bg-black flex justify-center text-white">
-      <div className="w-full max-w-105 bg-[#020510] pb-20 rounded-3xl">
+      <div className="w-full max-w-sm sm:max-w-md md:max-w-2xl lg:max-w-4xl xl:max-w-6xl 2xl:max-w-7xl bg-[#020510] pb-20 rounded-3xl mx-auto">
 
         <RewardsHeader />
 

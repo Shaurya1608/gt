@@ -1,6 +1,6 @@
 const LeaderboardList = ({ players }) => {
   return (
-    <div className="px-4 space-y-2.5">
+    <div className="px-4 sm:px-6 lg:px-8 space-y-2 sm:space-y-2.5">
       {players.map((p, index) => (
         <LeaderboardRow
           key={p.id}
@@ -35,19 +35,19 @@ const LeaderboardRow = ({ player, rank, isYou }) => {
 
   return (
     <div className={`
-      flex items-center gap-3 rounded-2xl bg-linear-to-r ${bg} px-3 py-2.5
+      flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 rounded-2xl bg-linear-to-r ${bg} px-3 sm:px-4 py-2 sm:py-2.5 text-sm
       ${isYou ? "ring-2 ring-purple-400/50" : ""}
     `}>
       {/* Rank badge + avatar */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 flex-shrink-0">
         <div className={`
-          w-5 h-5 rounded-full bg-Linear-to-br ${rankBg}
+          w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-Linear-to-br ${rankBg}
           flex items-center justify-center
-          text-[10px] font-bold text-white shadow-sm
+          text-[9px] sm:text-[10px] font-bold text-white shadow-sm
         `}>
           {rank}
         </div>
-        <div className="h-10 w-10 rounded-full overflow-hidden border-2 border-purple-300 shadow-sm">
+        <div className="h-9 w-9 sm:h-10 sm:w-10 rounded-full overflow-hidden border-2 border-purple-300 shadow-sm flex-shrink-0">
           <img
             src={player.avatar || "https://i.pravatar.cc/150"}
             alt={player.name}
@@ -57,27 +57,27 @@ const LeaderboardRow = ({ player, rank, isYou }) => {
       </div>
 
       {/* Name */}
-      <div className="flex-1">
-        <p className="text-sm font-semibold text-gray-800">
+      <div className="flex-1 min-w-0">
+        <p className="text-xs sm:text-sm font-semibold text-gray-800 truncate">
           {player.name}
           {isYou && <span className="text-purple-600"> (You)</span>}
         </p>
       </div>
 
       {/* Missions pill */}
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-1 sm:gap-1.5 flex-shrink-0">
         <div className={`
-          inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] shadow-sm
+          inline-flex items-center gap-1 rounded-full px-2 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-[10px] shadow-sm whitespace-nowrap
           ${isYou 
             ? "bg-linear-to-r from-purple-100 to-pink-100 border border-purple-200" 
             : "bg-white/90"
           }
         `}>
           <span className="font-semibold text-gray-700">Lv.{player.level}</span>
-          <span className="text-gray-500">{player.missions} Missions</span>
+          <span className="text-gray-500 hidden sm:inline">{player.missions} Missions</span>
         </div>
         {/* Decorative badge based on rank */}
-        <span className="text-lg">
+        <span className="text-base sm:text-lg flex-shrink-0">
           {rank === 1 && "🏅"}
           {rank === 2 && "🎀"}
           {rank === 3 && "💎"}

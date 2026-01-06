@@ -10,7 +10,7 @@ const RewardsGrid = ({ rewards = [], onRedeem }) => {
   }
 
   return (
-    <div className="mt-6 grid grid-cols-2 gap-4 place-items-center px-4">
+    <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 place-items-center px-4 sm:px-6 lg:px-8">
       {rewards.map((reward) => (
         <RewardCard
           key={reward.id}

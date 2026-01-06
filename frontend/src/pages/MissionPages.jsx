@@ -24,12 +24,8 @@ const MissionsPage = ({ missions = [
       <div
         className="
           w-full mx-auto
-          px-4 pt-4 pb-24
-          max-w-105
-          sm:max-w-135
-          md:max-w-180
-          lg:max-w-240
-          xl:max-w-300
+          px-4 sm:px-6 lg:px-8 pt-4 pb-24
+          max-w-sm sm:max-w-md md:max-w-2xl lg:max-w-4xl xl:max-w-6xl 2xl:max-w-7xl
         "
       >
         <MissionHeader />
@@ -41,8 +37,7 @@ const MissionsPage = ({ missions = [
         <div
           className="
             mt-6 grid gap-4
-            md:grid-cols-2
-            xl:grid-cols-3
+            grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4
           "
         >
           {missions.map(task => (

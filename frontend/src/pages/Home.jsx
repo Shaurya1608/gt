@@ -50,7 +50,7 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-black text-white flex justify-center">
-      <div className="w-full max-w-105 bg-black pb-20">
+      <div className="w-full max-w-sm sm:max-w-md md:max-w-2xl lg:max-w-4xl xl:max-w-6xl 2xl:max-w-7xl mx-auto bg-black pb-20 px-4 sm:px-6 lg:px-8">
 
         {/* ⭐ Header now uses synced avatar */}
         <Header
@@ -69,10 +69,10 @@ const Home = () => {
         />
 
         {/* All missions */}
-        <section className="mt-10 px-4">
+        <section className="mt-10">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="text-xl font-semibold">All missions</h3>
-            <button className="text-xs text-purple-300">
+            <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold">All missions</h3>
+            <button className="text-xs sm:text-sm md:text-base text-purple-300">
               See all &gt;
             </button>
           </div>

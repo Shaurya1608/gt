@@ -28,17 +28,17 @@ const MissionTaskCard = ({ task }) => {
   };
 
   return (
-    <div className="bg-[#0d0a24] border border-purple-400/40 rounded-2xl p-4 sm:p-5">
+    <div className="bg-[#0d0a24] border border-purple-400/40 rounded-2xl p-4 sm:p-5 md:p-6">
 
-      <h3 className="text-base sm:text-lg font-semibold">
+      <h3 className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold">
         {task.title}
       </h3>
 
-      <p className="text-xs text-gray-400 mt-1">
+      <p className="text-xs sm:text-sm text-gray-400 mt-1">
         Upload a screenshot as proof
       </p>
 
-      <p className="text-xs text-purple-300 mt-1">
+      <p className="text-xs sm:text-sm text-purple-300 mt-1">
         Earn: ⭐ {task.reward} GTC
       </p>
 

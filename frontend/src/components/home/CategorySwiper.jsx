@@ -33,15 +33,23 @@
     }
 
     return (
-      <section className="mt-10 px-4">
-        <h3 className="mb-4 text-lg font-semibold text-white">
+      <section className="mt-10 px-4 sm:px-6 lg:px-8">
+        <h3 className="mb-4 text-base sm:text-lg md:text-xl lg:text-2xl font-semibold text-white">
           Game Category
         </h3>
 
         <Swiper
           modules={[FreeMode]}
           slidesPerView="auto"
-          spaceBetween={16}
+          spaceBetween={12}
+          breakpoints={{
+            640: {
+              spaceBetween: 16,
+            },
+            1024: {
+              spaceBetween: 20,
+            },
+          }}
           freeMode={{
             enabled: true,
             momentumRatio: 0.3,
@@ -52,7 +60,7 @@
           className="w-full"
         >
           {categories.map((cat) => (
-            <SwiperSlide key={cat.id} className="w-24!">
+            <SwiperSlide key={cat.id} className="!w-20 sm:!w-24 md:!w-28">
               <button
                 type="button"
                 onClick={() => handleClick(cat.id)}
@@ -60,10 +68,10 @@
               >
                 <div
                   className={[
-                    "h-20 w-20 rounded-full border overflow-hidden flex items-center justify-center",
+                    "h-16 w-16 sm:h-20 sm:w-20 md:h-24 md:w-24 rounded-full border overflow-hidden flex items-center justify-center transition-all",
                     currentActive === cat.id
                       ? "bg-linear-to-br from-purple-500 to-indigo-500 border-purple-300 shadow-[0_0_20px_rgba(168,85,247,0.7)]"
-                      : "bg-linear-to-br from-gray-700 to-gray-900 border-gray-600",
+                      : "bg-linear-to-br from-gray-700 to-gray-900 border-gray-600 hover:border-gray-500",
                   ].join(" ")}
                 >
                   {cat.image && (
@@ -77,7 +85,7 @@
 
                 <p
                   className={[
-                    "text-xs text-center",
+                    "text-xs sm:text-sm text-center leading-tight line-clamp-2",
                     currentActive === cat.id
                       ? "text-purple-300 font-semibold"
                       : "text-gray-300",

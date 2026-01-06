@@ -45,18 +45,19 @@ const ChatRoom = () => {
 
   return (
     <div className="min-h-screen bg-[#050409] text-white flex flex-col">
-      <ChatRoomHeader roomId={roomId} />
-      
-      <AnnouncementBanner
-        title="Announcement"
-         message="Maximum headshots = Wireless mouse"
-        createdBy="John (Clan Leader)"
-        />
+      <div className="flex flex-col h-full max-w-sm sm:max-w-md md:max-w-2xl lg:max-w-4xl xl:max-w-6xl 2xl:max-w-7xl mx-auto w-full">
+        <ChatRoomHeader roomId={roomId} />
+        
+        <AnnouncementBanner
+          title="Announcement"
+          message="Maximum headshots = Wireless mouse"
+          createdBy="John (Clan Leader)"
+          />
 
+        <ChatMessageList messages={messages} />
 
-      <ChatMessageList messages={messages} />
-
-      <ChatInputBar onSend={sendMessage} />
+        <ChatInputBar onSend={sendMessage} />
+      </div>
     </div>
   );
 };
